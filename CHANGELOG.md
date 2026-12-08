@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Add a diagnostics service with a JSON `/status` endpoint and combined `/healthz` endpoint.
+- Check Tailscale readiness, the upstream reflector process, and the `sidestore` TUN interface.
+- Add periodic diagnostic summaries to the Home Assistant app logs.
+- Add an optional Home Assistant Watchdog target so Supervisor can restart the app when health checks fail.
+- Keep the diagnostics endpoint's host port disabled by default; it can be enabled manually for local troubleshooting.
+- Add automated Go unit tests and a Docker image build to GitHub Actions.
+- Preserve the existing `10.7.0.1/32` route and persistent Tailscale state configuration.
+
 ## 0.2.0
 
 - Rename the Home Assistant app to **AltStore Tailscale Tunnel** throughout metadata, logs, and documentation.
