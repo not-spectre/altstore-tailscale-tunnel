@@ -29,6 +29,19 @@ fi
 # Persist the Tailscale node identity in Home Assistant-managed app data.
 mkdir -p /data/tailscale
 
+echo "INFO: Starting AltStore Tailscale Tunnel."
+echo "INFO: Tailscale device hostname: $NODE_NAME"
+echo "INFO: Advertised route: 10.7.0.1/32"
+echo "INFO: Tailscale state directory: /data/tailscale"
+echo "INFO: Local Tailscale health endpoint: 127.0.0.1:9002/healthz"
+echo "INFO: App diagnostics endpoint: port 9003 (/healthz and /status)"
+echo "INFO: The 10.7.0.1/32 route must be approved in the Tailscale admin console."
+
+# Keep the Tailscale health endpoint private to this container.
+# The separate diagnostics service combines this readiness check with reflector/TUN checks.
+export TS_ENABLE_HEALTH_CHECK="true"
+export TS_LOCAL_ADDR_PORT="127.0.0.1:9002"
+
 # Keep this node separate from the Home Assistant Tailscale app.
 # The upstream image's containerboot consumes these environment variables.
 export TS_AUTHKEY="$AUTH_KEY"
@@ -39,5 +52,10 @@ export TS_USERSPACE="false"
 export TS_ACCEPT_DNS="false"
 export TS_ROUTES="10.7.0.1/32"
 export TS_EXTRA_ARGS="--snat-subnet-routes=false"
+
+# Run diagnostics alongside the upstream reflector and Tailscale containerboot.
+# Home Assistant's optional Watchdog checks /healthz on this internal app endpoint.
+export ALTSTORE_HEALTH_ADDR="0.0.0.0:9003"
+/usr/local/bin/altstore-healthcheck &
 
 exec /tailscale-entrypoint.sh
