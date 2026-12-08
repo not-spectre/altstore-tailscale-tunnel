@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Rename the Home Assistant app to **AltStore Tailscale Tunnel** throughout metadata, logs, and documentation.
+- Change the default Tailscale device hostname to `altstore-tailscale-tunnel`.
+- Point app metadata to this repository.
+- Keep the existing reflector image, route, networking flags, and persistent Tailscale state unchanged.
+
 ## 0.1.1
 
 - Package the app as a complete Home Assistant app repository.
