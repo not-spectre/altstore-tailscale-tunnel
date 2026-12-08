@@ -1,8 +1,8 @@
-name: "AltStore Remote Tunnel"
-version: "0.1.1"
+name: "AltStore Tailscale Tunnel"
+version: "0.2.0"
 slug: "altstore_remote_tunnel"
 description: "Tailscale-backed packet reflector for AltStore Classic Remote AltServer"
-url: "https://github.com/xddxdd/sidestore-vpn"
+url: "https://github.com/not-spectre/altstore-tailscale-tunnel"
 arch:
   - aarch64
   - amd64
@@ -17,7 +17,7 @@ privileged:
   - NET_ADMIN
 options:
   auth_key: ""
-  hostname: "altstore-reflector"
+  hostname: "altstore-tailscale-tunnel"
 schema:
   auth_key: password
   hostname: str(1,63)
