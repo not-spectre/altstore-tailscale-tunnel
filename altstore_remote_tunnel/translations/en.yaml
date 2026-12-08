@@ -1,0 +1,10 @@
+configuration:
+  auth_key:
+    name: Tailscale auth key
+    description: >-
+      Single-use, non-ephemeral Tailscale auth key used to register this app's
+      separate node. Keep it secret.
+  hostname:
+    name: Tailscale device hostname
+    description: >-
+      Device name shown in the Tailscale admin console.

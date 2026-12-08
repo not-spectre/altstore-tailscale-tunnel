@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell syntax
+        run: sh -n altstore_remote_tunnel/run.sh
+      - name: Validate YAML
+        run: |
+          python - <<'PY'
+          import yaml
+          for path in ("repository.yaml", "altstore_remote_tunnel/config.yaml",
+                       "altstore_remote_tunnel/translations/en.yaml"):
+              with open(path, encoding="utf-8") as f:
+                  yaml.safe_load(f)
+              print(f"OK: {path}")
+          PY
