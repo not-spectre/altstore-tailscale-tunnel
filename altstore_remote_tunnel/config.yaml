@@ -1,5 +1,5 @@
 name: "AltStore Tailscale Tunnel"
-version: "0.2.0"
+version: "0.3.0"
 slug: "altstore_remote_tunnel"
 description: "Tailscale-backed packet reflector for AltStore Classic Remote AltServer"
 url: "https://github.com/not-spectre/altstore-tailscale-tunnel"
@@ -15,6 +15,11 @@ devices:
   - /dev/net/tun
 privileged:
   - NET_ADMIN
+watchdog: "http://[HOST]:[PORT:9003]/healthz"
+ports:
+  9003/tcp: null
+ports_description:
+  9003/tcp: "Optional status and diagnostics endpoint"
 options:
   auth_key: ""
   hostname: "altstore-tailscale-tunnel"
