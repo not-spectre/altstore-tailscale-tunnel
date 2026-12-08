@@ -21,3 +21,15 @@ jobs:
                   yaml.safe_load(f)
               print(f"OK: {path}")
           PY
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.x"
+      - name: Test and vet diagnostics service
+        working-directory: altstore_remote_tunnel
+        env:
+          GO111MODULE: "off"
+        run: |
+          go test ./healthcheck
+          go vet ./healthcheck
+      - name: Build Home Assistant app image
+        run: docker build --tag altstore-tailscale-tunnel:test ./altstore_remote_tunnel
