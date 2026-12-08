@@ -21,7 +21,7 @@ It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style netw
 
 ### Add this repository to Home Assistant
 
-[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_addon_repository/?repository_url=https://github.com/not-spectre/altstore-tailscale-tunnel)
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fnot-spectre%2Faltstore-tailscale-tunnel)
 
 1. In Home Assistant, open **Settings → Apps**.
 2. Open the app-store menu and choose **Repositories**.
