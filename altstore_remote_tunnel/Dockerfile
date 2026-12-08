@@ -8,7 +8,7 @@ COPY run.sh /run-ha-app.sh
 RUN chmod 0755 /run-ha-app.sh
 
 LABEL io.hass.type="app" \
-      io.hass.version="0.1.1" \
+      io.hass.version="0.2.0" \
       io.hass.arch="aarch64|amd64"
 
 ENTRYPOINT ["/run-ha-app.sh"]
