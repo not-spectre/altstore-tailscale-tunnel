@@ -1,13 +1,13 @@
-# AltStore Remote Tunnel
+# AltStore Tailscale Tunnel
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-App-blue)](https://www.home-assistant.io/)
 [![Status](https://img.shields.io/badge/status-experimental-orange)]()
 
 A Home Assistant app that runs the [SideStore VPN packet reflector](https://github.com/xddxdd/sidestore-vpn) with its Tailscale-enabled image.
 
-It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style networking flow. The goal is to let **AltStore Classic Remote AltServer** use that endpoint while your iPhone keeps Tailscale connected, rather than switching the iPhone to LocalDevVPN.
+It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style networking flow. The goal is to let **AltStore Classic Remote AltServer** use that endpoint while your iPhone/iPad keeps Tailscale connected, rather than switching the VPN to LocalDevVPN.
 
-> **Experimental:** This project is a community workaround, not an official AltStore or Tailscale product. It has been tested by the maintainer on one Home Assistant OS installation and one iPhone/AltStore Classic setup. Compatibility with other versions and hardware is not guaranteed.
+> **Experimental:** This project is a community workaround, not an official AltStore or Tailscale product. It has been tested on Home Assistant OS installation + iPhone/AltStore Classic setup. Compatibility with other versions and hardware is not guaranteed.
 
 ## What it does
 
@@ -15,11 +15,13 @@ It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style netw
 - Creates a separate Tailscale node (it does not reuse your Home Assistant Tailscale identity).
 - Advertises only `10.7.0.1/32`.
 - Persists the new node's Tailscale state in the app's `/data` directory.
-- Leaves your existing Home Assistant Tailscale app and AdGuard configuration alone.
+- Leaves your existing Home Assistant Tailscale app configuration alone.
 
 ## Install
 
 ### Add this repository to Home Assistant
+
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_addon_repository/?repository_url=https://github.com/not-spectre/altstore-tailscale-tunnel)
 
 1. In Home Assistant, open **Settings → Apps**.
 2. Open the app-store menu and choose **Repositories**.
@@ -60,7 +62,7 @@ AltStore Remote AltServer requires Wi-Fi. This does not enable cellular-only ins
 
 ### `AppleDeveloperError 3000` / HTTP 503
 
-An HTTP 503 from an Apple authentication server or a particular Remote AltServer is not, by itself, proof that the reflector is broken. Try a different Remote AltServer before changing the tunnel configuration.
+An HTTP 503 from an Apple authentication server could be an issue with a specific Remote Altserver. Please try a different Remote AltServer before changing the tunnel configuration.
 
 ### The app does not start
 
@@ -73,16 +75,6 @@ Check the Home Assistant app logs. Verify that the auth key is valid, `/dev/net/
 - The app creates a separate Tailscale device. You can revoke that device or its key from the Tailscale admin console.
 - It advertises only `10.7.0.1/32`; it is not intended to be an exit node or a general-purpose subnet router.
 - Do not expose the reflector directly to the public internet.
-
-## Support and contributions
-
-Please include:
-- Home Assistant OS and Supervisor versions.
-- Host architecture (for example, Raspberry Pi 4/5, aarch64).
-- App logs with auth keys and other secrets removed.
-- AltStore Classic version and whether the issue is a connection error or an Apple HTTP error.
-
-Do not post Tailscale auth keys, node keys, pairing files, or private device details.
 
 ## Credits and licensing
 
