@@ -9,3 +9,5 @@ configuration:
     description: >-
       Device name shown in the Tailscale admin console. Defaults to
       altstore-tailscale-tunnel.
+network:
+  9003/tcp: "Optional status and diagnostics endpoint"
