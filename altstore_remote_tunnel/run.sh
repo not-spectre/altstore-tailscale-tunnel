@@ -10,11 +10,11 @@ fi
 
 AUTH_KEY="$(jq -er '.auth_key | select(type == "string" and length > 0)' "$OPTIONS_FILE" 2>/dev/null || true)"
 if [ -z "$AUTH_KEY" ]; then
-  echo "ERROR: Set a Tailscale auth key in the AltStore Remote Tunnel app configuration." >&2
+  echo "ERROR: Set a Tailscale auth key in the AltStore Tailscale Tunnel app configuration." >&2
   exit 1
 fi
 
-NODE_NAME="$(jq -r '.hostname // "altstore-reflector"' "$OPTIONS_FILE")"
+NODE_NAME="$(jq -r '.hostname // "altstore-tailscale-tunnel"' "$OPTIONS_FILE")"
 case "$NODE_NAME" in
   ""|-*|*-|*[!a-zA-Z0-9-]*)
     echo "ERROR: Hostname must contain only letters, numbers, and hyphens, and cannot start or end with a hyphen." >&2
