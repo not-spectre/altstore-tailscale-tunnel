@@ -1,4 +1,4 @@
-# AltStore Remote Tunnel
+# AltStore Tailscale Tunnel
 
 Tailscale-backed packet reflector for AltStore Classic Remote AltServer.
 
