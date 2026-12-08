@@ -7,7 +7,7 @@ A Home Assistant app that runs the [SideStore VPN packet reflector](https://gith
 
 It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style networking flow. The goal is to let **AltStore Classic Remote AltServer** use that endpoint while your iPhone/iPad keeps Tailscale connected, rather than switching the VPN to LocalDevVPN.
 
-> **Experimental:** This project is a community workaround, not an official AltStore or Tailscale product. It has been tested on Home Assistant OS installation + iPhone/AltStore Classic setup. Compatibility with other versions and hardware is not guaranteed.
+> **Experimental:** This project is a community workaround, not an official AltStore or Tailscale product. It has been tested on a Home Assistant OS installation with an iPhone running AltStore Classic. Compatibility with other versions and hardware is not guaranteed.
 
 ## What it does
 
@@ -23,22 +23,21 @@ It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style netw
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fnot-spectre%2Faltstore-tailscale-tunnel)
 
-1. In Home Assistant, open **Settings → Apps**.
+1. Open **Settings → Apps** in Home Assistant.
 2. Open the app-store menu and choose **Repositories**.
-3. Add this Git repository URL (after you have forked or published it):
-   `https://github.com/YOUR_GITHUB_USERNAME/altstore-remote-tunnel`
-4. Find **AltStore Remote Tunnel** in the app store and install it.
+3. Add this repository: `https://github.com/not-spectre/altstore-tailscale-tunnel`
+4. Find **AltStore Tailscale Tunnel** in the app store and install it.
 
-If you are testing from a ZIP instead, extract the `altstore_remote_tunnel` app folder into your Home Assistant local apps directory and reload the app store.
+For a local app installation, place the `altstore_remote_tunnel` directory in your Home Assistant local apps directory and reload the app store. The directory/slug is an internal identifier; the displayed app name is **AltStore Tailscale Tunnel**.
 
 ### Configure
 
 1. Create a Tailscale auth key in the [Tailscale admin console](https://login.tailscale.com/admin/settings/keys).
 2. Use a **single-use, non-ephemeral** key. Treat it as a secret. The key is used only to register this separate node; the resulting node state is persisted.
 3. Open the app's **Configuration** tab.
-4. Paste the key into **Tailscale auth key**. Leave the hostname as `altstore-reflector` unless you want a different unique device name.
+4. Paste the key into **Tailscale auth key**. The default hostname is `altstore-tailscale-tunnel`; you can change it if that name is already in use.
 5. Save and start the app.
-6. In the Tailscale admin console, find the new `altstore-reflector` device and approve its advertised route: **`10.7.0.1/32`**.
+6. In the Tailscale admin console, find the `altstore-tailscale-tunnel` device and approve its advertised route: **`10.7.0.1/32`**.
 7. Do **not** configure the reflector as an exit node. The iPhone should use Tailscale as usual, with LocalDevVPN disconnected.
 
 ### Use it
@@ -62,7 +61,7 @@ AltStore Remote AltServer requires Wi-Fi. This does not enable cellular-only ins
 
 ### `AppleDeveloperError 3000` / HTTP 503
 
-An HTTP 503 from an Apple authentication server could be an issue with a specific Remote Altserver. Please try a different Remote AltServer before changing the tunnel configuration.
+An HTTP 503 from an Apple authentication server could be an issue with a specific Remote AltServer. Try a different Remote AltServer before changing the tunnel configuration.
 
 ### The app does not start
 
