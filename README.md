@@ -15,6 +15,8 @@ It provides the `10.7.0.1/32` endpoint used by the legacy LocalDevVPN-style netw
 - Creates a separate Tailscale node (it does not reuse your Home Assistant Tailscale identity).
 - Advertises only `10.7.0.1/32`.
 - Persists the new node's Tailscale state in the app's `/data` directory.
+- Checks Tailscale readiness, the reflector process, and the TUN interface.
+- Provides Home Assistant Watchdog integration and a JSON diagnostics endpoint.
 - Leaves your existing Home Assistant Tailscale app configuration alone.
 
 ## Install
@@ -40,6 +42,16 @@ For a local app installation, place the `altstore_remote_tunnel` directory in yo
 6. In the Tailscale admin console, find the `altstore-tailscale-tunnel` device and approve its advertised route: **`10.7.0.1/32`**.
 7. Do **not** configure the reflector as an exit node. The iPhone should use Tailscale as usual, with LocalDevVPN disconnected.
 
+### Enable automatic health recovery (optional)
+
+1. Open the app's **Info** page in Home Assistant.
+2. Turn on **Watchdog**.
+3. Home Assistant will check the app's combined health endpoint and restart it if the Tailscale readiness, reflector process, or TUN interface check fails.
+
+The diagnostics port is not exposed on the host by default. To access the detailed JSON status manually, optionally enable `9003/tcp` in the app's **Network** settings and open `http://<home-assistant-ip>:9003/status` from your trusted local network.
+
+The diagnostics endpoint reports local component health. It cannot verify that the Tailscale admin route has been approved or that an iPhone and Remote AltServer can complete an installation.
+
 ### Use it
 
 1. Connect the iPhone to Wi-Fi.
@@ -49,12 +61,23 @@ For a local app installation, place the `altstore_remote_tunnel` directory in yo
 
 AltStore Remote AltServer requires Wi-Fi. This does not enable cellular-only installations.
 
+## Diagnostics
+
+The app logs a summary approximately once per minute. The detailed endpoint returns JSON with these checks:
+
+- `tailscale_ready`: Tailscale has a tailnet IP address.
+- `reflector_process`: the upstream packet reflector process is running.
+- `tun_interface`: the `sidestore` TUN interface exists.
+
+The internal endpoints are `/healthz` (HTTP 200/503 for Watchdog) and `/status` (detailed JSON). See [DOCS.md](altstore_remote_tunnel/DOCS.md) for details and limitations.
+
 ## Troubleshooting
 
 ### The app starts but AltStore cannot reach the endpoint
 
 - Confirm the new Tailscale device is online.
 - Confirm `10.7.0.1/32` is approved in the Tailscale admin console.
+- Check the app logs or diagnostics endpoint.
 - Confirm Tailscale is connected on the iPhone and LocalDevVPN is disconnected.
 - Keep the iPhone on Wi-Fi.
 - Force-quit and reopen AltStore Classic, then retry.
@@ -73,7 +96,7 @@ Check the Home Assistant app logs. Verify that the auth key is valid, `/dev/net/
 - The Tailscale auth key is stored in the Home Assistant app configuration. Do not publish logs or configuration exports containing secrets.
 - The app creates a separate Tailscale device. You can revoke that device or its key from the Tailscale admin console.
 - It advertises only `10.7.0.1/32`; it is not intended to be an exit node or a general-purpose subnet router.
-- Do not expose the reflector directly to the public internet.
+- The diagnostics port is disabled on the host by default. Do not expose it or the reflector directly to the public internet.
 
 ## Credits and licensing
 
