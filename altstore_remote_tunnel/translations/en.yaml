@@ -7,4 +7,5 @@ configuration:
   hostname:
     name: Tailscale device hostname
     description: >-
-      Device name shown in the Tailscale admin console.
+      Device name shown in the Tailscale admin console. Defaults to
+      altstore-tailscale-tunnel.
