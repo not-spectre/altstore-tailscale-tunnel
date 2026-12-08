@@ -1,4 +1,4 @@
-# AltStore Remote Tunnel
+# AltStore Tailscale Tunnel
 
 This app runs the upstream `ghcr.io/xddxdd/sidestore-vpn:tailscale` image as a separate Tailscale node. It is an experimental workaround for using the legacy `10.7.0.1` packet-reflector endpoint from AltStore Classic Remote AltServer while keeping Tailscale connected on iOS.
 
@@ -13,7 +13,7 @@ This app runs the upstream `ghcr.io/xddxdd/sidestore-vpn:tailscale` image as a s
 
 1. Create a Tailscale auth key in the Tailscale admin console. Use a single-use, non-ephemeral key.
 2. Enter it in **Configuration → Tailscale auth key**.
-3. Leave the hostname at `altstore-reflector` or choose another unique name.
+3. Leave the hostname at `altstore-tailscale-tunnel` or choose another unique name.
 4. Save and start the app.
 5. In Tailscale Admin → Machines, locate the new node and approve `10.7.0.1/32`.
 6. Leave the reflector's exit-node setting disabled.
