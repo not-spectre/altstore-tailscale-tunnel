@@ -27,17 +27,62 @@ The app persists Tailscale state in `/data/tailscale`. After the first successfu
 - Tailscale DNS acceptance is disabled.
 - Only `10.7.0.1/32` is advertised.
 - `--snat-subnet-routes=false` is passed to Tailscale.
+- Tailscale's local health endpoint listens only on `127.0.0.1:9002` inside the app container.
+- A separate diagnostics service listens on port `9003` inside the app container.
 - The app uses its own container network namespace and does not change the existing Home Assistant Tailscale app.
+
+The route remains fixed at `10.7.0.1/32` to preserve the known working reflector configuration.
+
+## Health checks and diagnostics
+
+The diagnostics service checks all three local components:
+
+- **Tailscale readiness:** Tailscale's local `/healthz` endpoint reports that the node has a tailnet IP address.
+- **Reflector process:** the upstream `sidestore-vpn` process is running.
+- **TUN interface:** the `sidestore` network interface exists.
+
+The combined health endpoint is:
+
+```text
+http://<app-container-ip>:9003/healthz
+```
+
+It returns HTTP `200` when all three checks pass, or HTTP `503` when one or more checks fail. The detailed JSON status is available at:
+
+```text
+http://<app-container-ip>:9003/status
+```
+
+Home Assistant's app configuration includes a Watchdog target for `/healthz`. To have Supervisor restart the app when the combined check fails, open the app's **Info** page and enable **Watchdog**. The check is internal to the Home Assistant app network; the diagnostics port is not published to the host by default.
+
+For manual access to `/status`, you can optionally enable the `9003/tcp` port in the app's **Network** settings. This exposes the diagnostics endpoint on the host. It contains only health information, but keep it on a trusted network and do not forward it to the public internet.
+
+The app also writes a diagnostic summary to its Home Assistant logs at startup and approximately once per minute:
+
+```text
+health diagnostics: tailscale_ready=true reflector_process=true tun_interface=true
+```
+
+These checks confirm the local Tailscale node, reflector process, and TUN interface are present. They do **not** prove that the `10.7.0.1/32` route has been approved in the Tailscale admin console, that an iPhone can reach the endpoint, or that a selected Remote AltServer or Apple's authentication service is working. Route approval and an end-to-end AltStore installation still need to be checked separately.
 
 ## Troubleshooting
 
 ### Tailscale node is online but AltStore cannot connect
 
 - Confirm the `10.7.0.1/32` route is approved.
+- Check the app logs or the `/status` diagnostics endpoint.
 - Confirm the iPhone is connected to Tailscale and Wi-Fi.
 - Disconnect LocalDevVPN.
 - Force-quit and reopen AltStore Classic.
 - Verify that the selected Remote AltServer is available.
+
+### Diagnostics report Tailscale as not ready
+
+Check the Tailscale auth key and confirm the new node appears online in the Tailscale admin console. The local Tailscale health endpoint reports readiness when the node has a tailnet IP address.
+
+### Diagnostics report the reflector process or TUN interface as missing
+
+Check the app logs for startup errors and verify that `/dev/net/tun` is available. The app requires `NET_ADMIN`.
 
 ### Apple authentication returns HTTP 503
 
@@ -54,3 +99,5 @@ Check the logs for an invalid auth key, missing `/dev/net/tun`, unsupported arch
 ## Security
 
 The app requires `NET_ADMIN` and `/dev/net/tun`. The auth key is stored in Home Assistant app configuration and should be treated as a credential. Never share logs or exported configuration containing it. Revoke the node/key from Tailscale Admin if compromised.
+
+The Tailscale health endpoint is bound to loopback. The app's diagnostics endpoint is internal to the app network unless you explicitly enable the optional `9003/tcp` host port. Do not expose either endpoint to the public internet.
